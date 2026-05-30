@@ -1,0 +1,170 @@
+import { useEffect, useRef, useState } from "react";
+import { HandCoins, Handshake } from "lucide-react";
+import "./About.css";
+import bg1 from "../assets/bg/1.jpg";
+import bg2 from "../assets/bg/2.jpg";
+import bg3 from "../assets/bg/3.jpg";
+import bg01 from "../assets/bg/01.jpg";
+
+const FEATURES = [
+  {
+    id: "fundraising",
+    iconBg: "icon-bg--gold",
+    title: "Quick Fundraising",
+    desc: "We mobilize resources rapidly to get aid where it's needed most, with full transparency.",
+    icon: <HandCoins size={24} strokeWidth={2.2} />,
+  },
+  {
+    id: "team",
+    iconBg: "icon-bg--purple",
+    title: "Join Our Team",
+    desc: "Become a volunteer and be part of a movement that creates real, lasting change.",
+    icon: <Handshake size={24} strokeWidth={2.2} />,
+  },
+];
+
+const ABOUT_IMAGES = [
+  { src: bg1, alt: "Volunteers with children" },
+  { src: bg2, alt: "Volunteer mentoring a child" },
+  { src: bg3, alt: "Community outreach" },
+  { src: bg01, alt: "Children learning" },
+];
+
+function AboutImageCarousel() {
+  const [current, setCurrent] = useState(0);
+  const [prev, setPrev] = useState(null);
+  const [transitioning, setTransitioning] = useState(false);
+  const total = ABOUT_IMAGES.length;
+
+  const goTo = (index) => {
+    if (index === current || transitioning) return;
+    setPrev(current);
+    setCurrent(index);
+    setTransitioning(true);
+    setTimeout(() => {
+      setPrev(null);
+      setTransitioning(false);
+    }, 900);
+  };
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      goTo((current + 1) % total);
+    }, 3000);
+    return () => clearInterval(timer);
+  }, [current, total, transitioning]);
+
+  return (
+    <>
+      {prev !== null && (
+        <img
+          key={`prev-${prev}`}
+          src={ABOUT_IMAGES[prev].src}
+          alt={ABOUT_IMAGES[prev].alt}
+          className="about-carousel__img about-carousel__img--out"
+        />
+      )}
+      <img
+        key={`curr-${current}`}
+        src={ABOUT_IMAGES[current].src}
+        alt={ABOUT_IMAGES[current].alt}
+        className="about-carousel__img about-carousel__img--in"
+      />
+
+      <div className="about-carousel__dots">
+        {ABOUT_IMAGES.map((_, i) => (
+          <button
+            key={i}
+            className={`about-carousel__dot${i === current ? " about-carousel__dot--active" : ""}`}
+            onClick={() => goTo(i)}
+            aria-label={`Go to image ${i + 1}`}
+          />
+        ))}
+      </div>
+    </>
+  );
+}
+
+export default function About() {
+  const sectionRef = useRef(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.15 }
+    );
+    if (sectionRef.current) observer.observe(sectionRef.current);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <section
+      className={`about-section ${visible ? "about-visible" : ""}`}
+      ref={sectionRef}
+      id="about"
+    >
+      <div className="about-bg-blob about-bg-blob--1" aria-hidden="true" />
+      <div className="about-bg-blob about-bg-blob--2" aria-hidden="true" />
+
+      <div className="about-container">
+        <div className="about-left">
+          <p className="about-tag">About Vidyavaidya</p>
+
+          <h2 className="about-heading">
+            Our Mission Is to <br />
+            <span className="about-heading--accent">Change The World</span>
+          </h2>
+
+          <p className="about-desc">
+            We believe every child deserves access to quality education,
+            healthcare, and a safe environment. Through community-driven
+            initiatives, we transform lives one family at a time.
+          </p>
+
+          <div className="about-features">
+            {FEATURES.map((feature, i) => (
+              <div
+                key={feature.id}
+                className="about-feature"
+                style={{ transitionDelay: `${0.4 + i * 0.15}s` }}
+              >
+                <div className={`about-feature__icon ${feature.iconBg}`}>
+                  <span>{feature.icon}</span>
+                </div>
+                <div className="about-feature__text">
+                  <h4>{feature.title}</h4>
+                  <p>{feature.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <a href="/contact" className="about-btn" aria-label="Contact Us">
+            Contact Us
+            <span className="about-btn__arrow" aria-hidden="true">-&gt;</span>
+          </a>
+        </div>
+
+        <div className="about-right" aria-label="Image gallery">
+          <div className="about-dots" aria-hidden="true" />
+          <div className="about-ring" aria-hidden="true" />
+
+          <div className="about-img about-img--hero">
+            <AboutImageCarousel />
+          </div>
+
+          <div className="about-badge">
+            <span className="about-badge__number">12K+</span>
+            <span className="about-badge__label">Lives Changed</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

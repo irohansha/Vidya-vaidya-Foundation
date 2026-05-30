@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="faviconTitle faviconDesc">
+  <title id="faviconTitle">VidyaVaidya Foundation Icon</title>
+  <desc id="faviconDesc">A gold ring around a green VV monogram for VidyaVaidya Foundation.</desc>
+  <defs>
+    <linearGradient id="ring" x1="20" x2="108" y1="20" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f6d56b" />
+      <stop offset="0.5" stop-color="#caa13a" />
+      <stop offset="1" stop-color="#f0dc8f" />
+    </linearGradient>
+    <linearGradient id="fill" x1="24" x2="104" y1="24" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="1" stop-color="#f6f8ef" />
+    </linearGradient>
+    <linearGradient id="monogram" x1="38" x2="90" y1="34" y2="94" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0f7b54" />
+      <stop offset="1" stop-color="#25a86d" />
+    </linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="58" fill="url(#ring)" />
+  <circle cx="64" cy="64" r="46" fill="url(#fill)" />
+  <path
+    fill="url(#monogram)"
+    d="M35 38h11l9 34 10-26h9l10 26 9-34h11l-16 54H76l-11-28-11 28H51L35 38Zm22 0h11v8H57zm10 0h11v8H67z"
+  />
+</svg>

@@ -1,0 +1,663 @@
+/* ── PaymentModal CSS ──────────────────────────────────────── */
+
+.pm-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 31, 68, 0.6);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  z-index: 9999;
+  padding: 40px 16px;
+  overflow-y: auto;
+  box-sizing: border-box;
+  animation: pm-fade-in 0.25s ease;
+}
+
+@media (min-height: 600px) {
+  .pm-backdrop {
+    align-items: center;
+  }
+}
+
+@keyframes pm-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.pm-modal {
+  position: relative;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  max-width: 780px;
+  width: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 30px 70px rgba(10, 31, 68, 0.35);
+  animation: pm-slide-up 0.3s ease;
+}
+
+@keyframes pm-slide-up {
+  from { transform: translateY(30px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+/* ── LEFT summary ── */
+.pm-left {
+  background: linear-gradient(160deg, #0A1F44 0%, #14B8A6 100%);
+  padding: 36px 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: #fff;
+}
+
+.pm-org-icon {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+.pm-org-name {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin: 0 0 4px;
+  letter-spacing: -0.3px;
+}
+
+.pm-org-tagline {
+  font-size: 0.82rem;
+  opacity: 0.85;
+  margin-bottom: 20px;
+}
+
+.pm-divider {
+  width: 60%;
+  height: 1px;
+  background: rgba(255,255,255,0.25);
+  margin: 0 auto 20px;
+}
+
+.pm-label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  opacity: 0.75;
+  margin-bottom: 6px;
+}
+
+.pm-amount {
+  font-size: 2.1rem;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.pm-monthly-note {
+  font-size: 0.78rem;
+  opacity: 0.8;
+  margin-top: 2px;
+}
+
+.pm-trust-badges {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 28px;
+}
+
+.pm-badge {
+  background: rgba(255,255,255,0.15);
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+/* ── RIGHT ── */
+.pm-right {
+  background: #ffffff;
+  padding: 30px 30px 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.pm-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.pm-right-heading {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #0A1F44;
+  margin: 0;
+}
+
+.pm-close-btn {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  background: #f0f4f8;
+  border: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #444;
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+
+.pm-close-btn:hover {
+  background: #0A1F44;
+  color: #fff;
+  transform: scale(1.05);
+}
+
+/* Payment tabs */
+.pm-tabs {
+  display: flex;
+  gap: 0;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.pm-tab-btn {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  padding: 10px 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #607284;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.pm-tab-btn.active {
+  background: #0A1F44;
+  color: #fff;
+}
+
+/* Tab content */
+.pm-tab-content {
+  flex: 1;
+}
+
+/* UPI & Bank Transfer */
+.pm-upi {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.pm-upi-heading {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #0A1F44;
+  margin: 0;
+  text-align: center;
+}
+
+.pm-qr-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  background: #f8fafc;
+  padding: 16px 20px;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  width: 100%;
+  max-width: 280px;
+  box-sizing: border-box;
+}
+
+.pm-qr-wrap {
+  background: #ffffff;
+  border: 2px dashed #14B8A6;
+  border-radius: 12px;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(20, 184, 166, 0.08);
+}
+
+.pm-qr-img {
+  display: block;
+  width: 140px;
+  height: 140px;
+  border-radius: 6px;
+}
+
+.pm-qr-instruction {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.pm-qr-amount {
+  color: #14B8A6;
+  font-size: 0.9rem;
+}
+
+.pm-qr-merchant {
+  color: #607284;
+}
+
+.pm-credential-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: #f1f5f9;
+  padding: 8px 14px;
+  border-radius: 10px;
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #e2e8f0;
+}
+
+.pm-credential-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #607284;
+}
+
+.pm-credential-value {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #0A1F44;
+  word-break: break-all;
+  flex: 1;
+  text-align: left;
+  padding-left: 4px;
+}
+
+/* Copy Button */
+.pm-copy-btn {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 5px 9px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #0A1F44;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  outline: none;
+}
+
+.pm-copy-btn:hover {
+  background: #0A1F44;
+  color: #ffffff;
+  border-color: #0A1F44;
+}
+
+.pm-copy-btn:focus-visible {
+  border-color: #14B8A6;
+  box-shadow: 0 0 0 3px rgba(20,184,166,0.2);
+}
+
+.pm-copy-btn.copied {
+  background: #14B8A6;
+  color: #ffffff;
+  border-color: #14B8A6;
+}
+
+.pm-copy-svg {
+  stroke: currentColor;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* UTR/Ref Section */
+.pm-utr-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+  margin-top: 4px;
+}
+
+.pm-input-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #0A1F44;
+}
+
+.pm-utr-input {
+  letter-spacing: 1px;
+  font-weight: 600;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+.pm-input-hint {
+  font-size: 0.72rem;
+  color: #64748b;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Bank Transfer */
+.pm-bank-transfer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.pm-bank-heading {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #0A1F44;
+  margin: 0;
+  text-align: center;
+}
+
+.pm-bank-card {
+  width: 100%;
+  background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 14px 18px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 4px 15px rgba(10, 31, 68, 0.02);
+}
+
+.pm-bank-row {
+  display: grid;
+  grid-template-columns: 110px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1.5px solid #f1f5f9;
+  padding-bottom: 8px;
+}
+
+.pm-bank-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.pm-bank-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #64748b;
+  text-align: left;
+}
+
+.pm-bank-value {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #0A1F44;
+  text-align: left;
+}
+
+.pm-highlight-value {
+  font-family: monospace;
+  font-size: 0.92rem;
+  letter-spacing: 0.2px;
+  color: #14B8A6;
+}
+
+/* Error Alerts */
+.pm-error-msg {
+  background: #fef2f2;
+  border: 1.5px solid #fecaca;
+  color: #dc2626;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin: 12px 0 0;
+  text-align: left;
+  line-height: 1.4;
+  animation: pm-shake 0.35s ease;
+}
+
+@keyframes pm-shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-4px); }
+  40%, 80% { transform: translateX(4px); }
+}
+
+/* Card form */
+.pm-card-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pm-input-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.pm-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+.pm-input-group label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #0A1F44;
+}
+
+.pm-input {
+  border: 1.5px solid #dde4ec;
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 0.9rem;
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  background: #fafcff;
+}
+
+.pm-input:focus {
+  border-color: #14B8A6;
+  box-shadow: 0 0 0 3px rgba(20,184,166,0.14);
+}
+
+/* Net banking */
+.pm-netbanking {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pm-netbanking-note {
+  font-size: 0.8rem;
+  color: #8899aa;
+  line-height: 1.5;
+  margin: 4px 0 0;
+  padding: 10px;
+  background: #f0fafa;
+  border-left: 3px solid #14B8A6;
+  border-radius: 6px;
+}
+
+/* Pay button */
+.pm-pay-btn {
+  margin-top: 20px;
+  width: 100%;
+  border: 0;
+  border-radius: 10px;
+  padding: 13px 20px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(90deg, #14B8A6 0%, #0A1F44 100%);
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 6px 18px rgba(20,184,166,0.3);
+}
+
+.pm-pay-btn:hover:not(.processing) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(20,184,166,0.4);
+}
+
+.pm-pay-btn.processing {
+  opacity: 0.8;
+  cursor: not-allowed;
+}
+
+.pm-spinner-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.pm-spinner {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border: 3px solid rgba(255,255,255,0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: pm-spin 0.7s linear infinite;
+}
+
+@keyframes pm-spin {
+  to { transform: rotate(360deg); }
+}
+
+.pm-secure-note {
+  text-align: center;
+  font-size: 0.75rem;
+  color: #8899aa;
+  margin-top: 10px;
+}
+
+/* Success state */
+.pm-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  gap: 12px;
+  text-align: center;
+  animation: pm-fade-in 0.4s ease;
+}
+
+.pm-success-icon {
+  font-size: 3.5rem;
+}
+
+.pm-success h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #0A1F44;
+  margin: 0;
+}
+
+.pm-success p {
+  font-size: 0.88rem;
+  color: #607284;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.pm-done-btn {
+  background: linear-gradient(90deg, #14B8A6, #0A1F44);
+  color: #fff;
+  border: 0;
+  border-radius: 10px;
+  padding: 11px 32px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: opacity 0.2s;
+}
+
+.pm-done-btn:hover { opacity: 0.9; }
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .pm-modal {
+    grid-template-columns: 1fr;
+  }
+  .pm-left {
+    padding: 28px 20px;
+  }
+  .pm-trust-badges {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .pm-tabs {
+    flex-wrap: wrap;
+    border: none;
+    border-radius: 0;
+    gap: 6px;
+    overflow: visible;
+  }
+  .pm-tab-btn {
+    flex: none;
+    width: calc(50% - 3px);
+    border: 1.5px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 8px 4px;
+    font-size: 0.8rem;
+  }
+  .pm-tab-btn.active {
+    border-color: #0A1F44;
+  }
+  .pm-bank-row {
+    grid-template-columns: 1fr;
+    align-items: flex-start;
+    gap: 4px;
+    padding-bottom: 12px;
+  }
+  .pm-bank-value {
+    word-break: break-all;
+  }
+  .pm-copy-btn {
+    align-self: flex-end;
+    margin-top: 4px;
+  }
+  .pm-qr-section {
+    padding: 12px 14px;
+  }
+  .pm-right {
+    padding: 24px 16px 20px;
+  }
+}

@@ -1,0 +1,1 @@
+var e=`/assets/Entrance-CSgLZR9n.JPG`;export{e as t};
